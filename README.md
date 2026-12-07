@@ -47,8 +47,8 @@
 | CPU | 2× Cortex-A715 + 6× Cortex-A510 |
 | 架构 | ARMv8.2-A, AArch64 |
 | 屏幕 | 1080 × 2400 AMOLED |
-| 内存 | LPDDR5 |
-| 存储 | UFS 3.1 |
+| 内存 | 12GB LPDDR4X |
+| 存储 | 512GB UFS 2.2 |
 | PMIC | MT6363（SPMI, USID 4） |
 
 ---
