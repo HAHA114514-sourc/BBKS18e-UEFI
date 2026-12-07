@@ -1,0 +1,2 @@
+# BBKS18e-UEFI
+UEFI for vivo S18e(MT6886)
