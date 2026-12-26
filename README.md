@@ -33,9 +33,9 @@
 | USB 主机 | ✅ | Windows和UEFI正常工作 |
 | 内部存储 UFS | ✅ | UFS 2.2 正常在Windows 识别，支持高速模式 |
 | Windows | ✅ | 正常 |
-| WiFi BT | ❌ | WiFi能搜索到信号但无法连接，BT无驱动，本人已不再维护这个项目，停止开发 |
-**当前版本能做什么**：能进入 Windows，能使用触摸，能外接USB网卡当电脑()。
-**当前版本不能做什么**：因为没有WiFi蓝牙和 声音、也没有GPU驱动，
+| WiFi 按键 电量显示 声音 | ✅ | WiFi 扬声器 麦克风 能正常使用，BT无驱动，按键电量显示均为可用。本人已不再维护这个项目，停止开发 |
+**当前版本能做什么**：能进入 Windows，能使用触摸，可以当无GPU电脑使用。
+**当前版本不能做什么**：因为没有GPU等驱动，
 
 ---
 
@@ -51,7 +51,7 @@
 | 内存 | 12GB LPDDR4X |
 | 存储 | 512GB UFS 2.2 |
 | PMIC | MT6363（SPMI, USID 4） |
-
+说实话这种搞WOA没意义......
 ---
 
 ## 构建
@@ -192,3 +192,84 @@ docs/                             技术报告
 
 - 本项目自研代码：[MIT](LICENSE)
 - 基于 TianoCore EDK2 的部分：[BSD-2-Clause-Patent](https://github.com/tianocore/edk2/blob/master/License.txt)
+
+以上说的指旧版UEFI源代码，UEFI-pre-Windows-charger-driver-20261226.tar.gz
+
+下面是新版的
+
+# vivo S18e Windows on ARM64 项目归档
+
+本仓库归档 S18e 的 UEFI 与 Windows ARM64 驱动开发材料，版本冻结于 2026-12-26。内容用于项目留档、代码审阅和受控实机测试，不代表所有功能均已完成或验证通过。
+
+## 目录内容
+
+- `UEFI/boot-vivoS18E-charger-watchdog-avb.img`：当前保存的 AVB 签名 UEFI 镜像。
+- `UEFI/UEFI-pre-Windows-charger-driver-20261226.tar.gz`：开始 Windows 充电驱动工作前的完整 UEFI 源码快照。
+- `UEFI/UEFI-source-post-charger-watchdog.tar.gz`：充电看门狗工作后的完整 UEFI 源码快照，包含从 `PowerSsdt.asl` 重新生成 AML 头文件的构建修正。
+- `Drivers/`：UFS、触摸、USB、Wi-Fi、音频及充电驱动包。
+- `Driver-Sources/`：对应驱动源码归档。音频源码包含 0.1.0 至 0.1.4 的完整版本快照。
+- `WHY.md`：归档原因、改动背景及当前限制。
+- `SHA256SUMS.txt`：发布目录文件的 SHA-256 校验值，不包括该校验文件本身。
+
+## Windows ARM64 驱动包
+
+### UFS
+
+- `Drivers/S18e-UFS-ARM64-0.12.0.zip`
+- 源码：`Driver-Sources/S18e-UFS-Source.zip`
+
+### 触摸屏
+
+- `Drivers/S18e-Touch-ARM64-0.5.0.1.zip`
+- 源码：`Driver-Sources/S18e-Touch-Source.zip`
+
+### USB
+
+- `Drivers/S18e-USB-ARM64-0.1.6.zip`
+- 源码：`Driver-Sources/S18e-USB-Source.zip`
+
+### Wi-Fi
+
+归档包含 `0.2.33-FullLog` 和签名版 `0.2.43` 两个现存驱动包。现有 Wi-Fi 源码包对应 0.2.33 工作树，并非 0.2.43 的完整源码。
+
+已知问题是设备可能显示正常，但无法扫描到附近热点。Wi-Fi 扫描问题尚未解决，不能将这些包视为该问题的修复版。
+
+### 音频
+
+归档包含 0.1.0 至 0.1.4 的测试签名 ARM64 驱动包和完整源码版本快照。源码 ZIP 与解压后的对应目录均已保留，另含 0.1.3 变更说明。
+
+0.1.3正常使用
+
+### 充电
+
+- `Drivers/S18e-Charger-ARM64-v0.1.0-test-signed.zip`
+- 源码：`Driver-Sources/S18e-Charger-source-v0.1.0.zip`
+
+该驱动使用测试签名，需要测试机信任对应测试证书并启用测试签名模式。当前实现用于刷新 MT6375 看门狗并调用已有 ACPI 路径，不是完整的 SubPMIC 充电控制驱动，也没有证明设备能够按目标电流稳定充电。
+
+### 蓝牙
+
+归档保存了包含蓝牙代码的无线源码快照：`Driver-Sources/Bluetooth/S18e-Wireless-Source-snapshot-pre-0.2.45.zip`。保存材料中未找到可单独安装的蓝牙驱动包。蓝牙驱动尚未完成，不能当作可用驱动安装。
+
+## UEFI 源码快照说明
+
+两个完整源码包用于保留充电驱动工作前后的项目状态，便于检查差异或恢复参考基线。后置快照包含构建脚本先由 `PowerSsdt.asl` 生成 AML 头文件的修正，避免使用过期的静态头文件。
+
+当前 UEFI 镜像和各驱动包没有作为一个整体在所有 S18e 配置上完成兼容性验证。刷写前请自行确认设备、分区和启动基线，并核对文件校验值。
+
+## 已知未完成事项
+
+- Wi-Fi 热点扫描问题未解决。
+- 蓝牙没有可交付的独立安装包，驱动未完成。
+- 音频仍存在听筒和麦克风问题。
+- 充电测试驱动不是完整充电实现，不能据此确认充电电流或电池状态行为。
+- GPU 不作为已完成驱动提供。
+
+## 校验与许可
+
+下载后可按 `SHA256SUMS.txt` 核验发布文件。两个 UEFI 源码快照均为完整归档，建议同时保存改动前快照作为比对和恢复参考。
+
+本归档不授予任何代码或二进制文件的再分发许可。公开发布前请检查各源码及其第三方组件的许可条款。设备固件、证书和签名相关材料可能受单独条款约束。归档内不包含私钥。
+
+
+我也不知道那个是那个？
