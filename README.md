@@ -273,3 +273,9 @@ docs/                             技术报告
 
 
 我也不知道那个是那个？
+
+源代码备用下载
+我向你分享了：S18e-UEFI-vivoS18E-BNKB-SC-power-source-20270102.zip
+分享链接：https://pan.huang1111.cn/s/RDDPVTB
+我向你分享了：S18e-GPU-UEFI-artifacts-20270102.zip
+分享链接：https://pan.huang1111.cn/s/1BBMjHv
